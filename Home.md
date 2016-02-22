@@ -1,4 +1,4 @@
-# Welcome to the cnn wiki!
+# Welcome to the CNN wiki!
 
 ## Builds
 ### How to build double precision
