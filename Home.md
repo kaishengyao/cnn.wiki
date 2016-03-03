@@ -8,6 +8,13 @@ CNN by default use single (float) precision. To build a double precision, uncomm
 
 After this, recompile your code. 
 
+## Profiling
+### How to generate pdb file for release build
+In Visual Studio link setup, 
+
+    Linker->Debugging->Generate Debug Info = Yes (/DEBUG)
+    Linker->Optimization->Reference = Yes (/OPT:REF)
+
 
 
 ## versions
