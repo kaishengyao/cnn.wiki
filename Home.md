@@ -10,7 +10,7 @@ After this, recompile your code.
 
 ## Profiling
 ### How to generate pdb file for release build
-In Visual Studio link setup, 
+First need to setup in Visual Studio as follows. Then, build with release mode. The pdb file is in the same directory as exe. When doing profiling, use Analyze->Profile->Attach. 
 
     Linker->Debugging->Generate Debug Info = Yes (/DEBUG)
     Linker->Optimization->Reference = Yes (/OPT:REF)
