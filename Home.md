@@ -10,12 +10,15 @@ After this, recompile your code.
 
 ## How to build data-parallel training
 The following explains data-parallel training setup in the context of encoder/decoder. 
+
 First, need to tell encoder/decoder that they will work on multiple sentences instead of one, which is the default. 
+
          Encoder.new_graph(cg);
          Encoder.set_data_in_parallel(C);
          Decoder.new_graph(cg);
          Decoder.set_data_in_parallel(C);
-K is the number of sentences to be processed in parallel. 
+
+C is the number of sentences to be processed in parallel. 
 
 The input data to encoder is organized in {T,C,H,W} layout, following cuDNN terminology. The right most is the fastest dimension. By default, CNN uses W = 1. C is the number of sentences. T is the length of the sentences. 
 In the case of C=3, the data looks like [x0 y0 z0 x1 y1 z1 x2y2 z2…], where x,y,z denote sentences. 0,1,2 denote their time/frame instance. 
@@ -31,12 +34,14 @@ Then feed the data to the encoder
     }
 
 Then extract the last state of encoder. 
-Vector<Expression> encoder_representation = Encoder.final_h();
+    
+    Vector<Expression> encoder_representation = Encoder.final_h();
 
 This encoder_representation is an Expression with HxC dimension. 
 
 Then initialize decoder
-Decoder.start_new_sequence(encoder_representation)
+
+     Decoder.start_new_sequence(encoder_representation)
 
 Then, do decoding
 
