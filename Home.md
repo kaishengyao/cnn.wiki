@@ -21,21 +21,24 @@ First, need to tell encoder/decoder that they will work on multiple sentences in
 C is the number of sentences to be processed in parallel. 
 
 The input data to encoder is organized in {T,C,H,W} layout, following cuDNN terminology. The right most is the fastest dimension. By default, CNN uses W = 1. C is the number of sentences. T is the length of the sentences. 
-In the case of C=3, the data looks like [x0 y0 z0 x1 y1 z1 x2y2 z2…], where x,y,z denote sentences. 0,1,2 denote their time/frame instance. 
+In the case of C=3, the data looks like [x0 y0 z0 x1 y1 z1 x2y2 z2…], where x,y,z denote sentences. 0,1,2 denote their time/frame instances. 
 
-If encoder/decoder is RNNs, we unroll the data to have T-size vector of Expression. 
+If encoder/decoder are RNNs, we unroll the data to have T-size vector of Expression. 
 
-         Vector<Expression> source(slen);
+
+         vector<Expression> source(slen);
 
 Then feed the data to the encoder
  
-   for (int t = 0; t < slen; ++t) {
-        src_fwd[t] = Encoder.add_input(source[t]);
-    }
+     for (int t = 0; t < slen; ++t) {
+         src_fwd[t] = Encoder.add_input(source[t]);
+     }
 
 Then extract the last state of encoder. 
     
-    Vector<Expression> encoder_representation = Encoder.final_h();
+    
+    vector<Expression> encoder_representation = Encoder.final_h();
+
 
 This encoder_representation is an Expression with HxC dimension. 
 
@@ -43,19 +46,38 @@ Then initialize decoder
 
      Decoder.start_new_sequence(encoder_representation)
 
-Then, do decoding
+Then, use decoder as follows. 
 
+         // oslen is the maximum length of the decoder generations
          for (int t = 0; t < oslen; ++t) {
-             vector<int> vobs;
+             vector<Expression> vobs;
              for (auto p : osent)
              {
                  if (t < p.size())
-                     vobs.push_back(p[t]);
+                     vobs.push_back(lookup(cg, p_cs, p)); /// add true value
                  else
-                     vobs.push_back(-1);
+                     vobs.push_back(input(cg, {D}, &zero);   /// add a dummy value
              }
-             Expression i_y_t = Decoder.add_input(vobs);
+             Expression obs = concatenate_cols(v_x_t);
+
+             /// obs is the data 
+             Expression i_y_t = Decoder.add_input(obs);
+             Expression i_r_t = i_bias_mb + i_R * i_y_t;  /// transform to the space for softmax
+             Expression i_ydist = log_softmax(i_r_t);     /// do log-softmax
+             Expression r_r_t = reshape(i_ydist, {vocab_size * nutt});  /// prepare to extract training signal
+
+             for (size_t i = 0; i < C; i++)
+             {
+                 int offset = i * vocab_size;
+                 if (t < osent[i].size() - 1)
+                 {
+                     /// only compute errors on with output labels
+                     this_errs[i].push_back( - pick(r_r_t, offset + osent[i][t + 1]));
+                 }
+             }
          }
+
+Notice that the lengths of output sequence is used to decide the position to compute cost function. 
 
 ## Profiling
 ### How to generate pdb file for release build
