@@ -8,7 +8,8 @@ CNN by default use single (float) precision. To build a double precision, uncomm
 
 After this, recompile your code. 
 
-## How to build data-parallel training
+## Coding
+### How to build data-parallel training
 The following explains data-parallel training setup in the context of encoder/decoder. 
 
 First, need to tell encoder/decoder that they will work on multiple sentences instead of one, which is the default. 
