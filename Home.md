@@ -26,18 +26,18 @@ In the case of C=3, the data looks like [x0 y0 z0 x1 y1 z1 x2y2 z2…], where x,
 If encoder/decoder are RNNs, we unroll the data to have T-size vector of Expression. 
 
 
-         vector<Expression> source(slen);
+         vector<Expression> source(T);
 
 Then feed the data to the encoder
  
-     for (int t = 0; t < slen; ++t) {
+     for (int t = 0; t < T; ++t) {
          src_fwd[t] = Encoder.add_input(source[t]);
      }
 
 Then extract the last state of encoder. 
     
     
-    vector<Expression> encoder_representation = Encoder.final_h();
+    vector<Expression> encoder_representation = Encoder.final_s();
 
 
 This encoder_representation is an Expression with HxC dimension. 
