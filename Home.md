@@ -86,6 +86,7 @@ First need to setup in Visual Studio as follows. Then, build with release mode. 
 
     Linker->Debugging->Generate Debug Info = Yes (/DEBUG)
     Linker->Optimization->Reference = Yes (/OPT:REF)
+    Select /OPT:ICF
 
 
 
