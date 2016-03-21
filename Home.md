@@ -10,7 +10,7 @@ After this, recompile your code.
 
 ### How to build code to support UTF8 and Unicode text input
 
-Make sure to have -DINPUT_UTF8 when building cmake. For example, 
+Make sure to have -DINPUT_ENCODING=INPUT_UTF8 when using cmake. For example, 
 
     cmake .. -DEIGEN3_INCLUDE_DIR=c:/tools/eigen-eigen-fd9611fa2d9c -G "Visual Studio 12 Win64" -DINPUT_ENCODING=INPUT_UTF8
 
