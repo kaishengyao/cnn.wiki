@@ -8,6 +8,13 @@ CNN by default use single (float) precision. To build a double precision, uncomm
 
 After this, recompile your code. 
 
+### How to build code to support UTF8 and Unicode text input
+
+Make sure to have -DINPUT_UTF8 when building cmake. For example, 
+
+    cmake .. -DEIGEN3_INCLUDE_DIR=c:/tools/eigen-eigen-fd9611fa2d9c -G "Visual Studio 12 Win64" -DINPUT_UTF8
+
+
 ## Coding
 ### How to build data-parallel training
 The following explains data-parallel training setup in the context of encoder/decoder. 
