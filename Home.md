@@ -18,7 +18,7 @@ Make sure to have -DINPUT_ENCODING=INPUT_UTF8 when using cmake. For example,
 
 Some models may require very large memory, which can exhaust GPU memory. One solution is hosting lookup table parameters and their gradients on CPU. Since gradients are sparsely computed for the lookup tables, gradients for backpropagation are only allocated on GPU as required. 
 
-To enable building such code, use -DUSE_CPU_FOR_LOOKUP_PARAM when compiling
+To enable building such code, use -DLOOKUP_AT_CPU=USE_CPU_FOR_LOOKUP_PARAM when compiling
 
 For example
     
