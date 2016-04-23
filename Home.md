@@ -8,6 +8,13 @@ CNN by default use single (float) precision. To build a double precision, uncomm
 
 After this, recompile your code. 
 
+A second way, which doesn't involve code change, is using the following cmake setup
+
+    cmake .. -DUSE_DOUBLE=USE_DOUBLE 
+
+The above cmake command will generate c++ solution files that enable the macro USE_DOUBLE. 
+
+
 ### How to build code to support UTF8 and Unicode text input
 
 Make sure to have -DINPUT_ENCODING=INPUT_UTF8 when using cmake. For example, 
