@@ -31,6 +31,13 @@ For example
     
      cmake .. -DLOOKUP_AT_CPU=USE_CPU_FOR_LOOKUP_PARAM
 
+### How to build code on a GPU with small memory
+
+It is possible to have to work on small GPU. A macro for such situation is SMALL_GPU. 
+To enable this macro, do the following when calling cmake. 
+
+     cmake .. -DSMALL_GPU=SMALL_GPU
+
 ## Coding
 ### How to build data-parallel training
 The following explains data-parallel training setup in the context of encoder/decoder. 
