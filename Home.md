@@ -21,6 +21,15 @@ Make sure to have -DINPUT_ENCODING=INPUT_UTF8 when using cmake. For example,
 
     cmake .. -DEIGEN3_INCLUDE_DIR=c:/tools/eigen-eigen-fd9611fa2d9c -G "Visual Studio 12 Win64" -DINPUT_ENCODING=INPUT_UTF8
 
+
+### How to build code for release
+
+Notice that by default, the build is for release with debug after a recent change of CMakeLists.txt. Before this change, the Linux compiler is by default for debug mode. 
+
+To generate code for release, need to specify the following
+
+     -DCMAKE_BUILD_TYPE=Release
+
 ### How to build code that uses CPU to host lookup table parameters and gradients
 
 Some models may require very large memory, which can exhaust GPU memory. One solution is hosting lookup table parameters and their gradients on CPU. Since gradients are sparsely computed for the lookup tables, gradients for backpropagation are only allocated on GPU as required. 
